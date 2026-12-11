@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the manuscript below."
+title: "A two-hole counterexample for entire-edge guarding"
+authors:
+  - family-names: Li
+    given-names: Deshen
+preferred-citation:
+  type: unpublished
+  title: "A two-hole counterexample for entire-edge guarding"
+  authors:
+    - family-names: Li
+      given-names: Deshen

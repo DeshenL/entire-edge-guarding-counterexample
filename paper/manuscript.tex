@@ -1,0 +1,226 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,graphicx,booktabs,url,lineno}
+\newcommand{\manuscripttitle}{A two-hole counterexample for entire-edge guarding}
+\newcommand{\manuscriptauthor}{Deshen Li}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={\manuscripttitle},pdfauthor={\manuscriptauthor}}
+\setlength{\textwidth}{6.0in}
+\setlength{\oddsidemargin}{0.25in}
+\setlength{\evensidemargin}{0.25in}
+\setlength{\textheight}{8.7in}
+\setlength{\topmargin}{-0.48in}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.4em}
+\newcommand{\EE}{g_{\mathrm{EE}}}
+\newcommand{\orient}{\operatorname{orient}}
+\newcommand{\proofend}{\hfill\rule{5pt}{5pt}}
+\begin{document}
+\linenumbers
+\modulolinenumbers[5]
+\begin{center}
+{\LARGE \manuscripttitle\par}
+\vspace{0.5em}
+{\large \manuscriptauthor\par}
+\end{center}
+\begin{abstract}
+In entire-edge guarding, each boundary edge of a polygonal domain must be
+visible in its entirety from a single point guard. Laurentini conjectured
+that the worst-case minimum for \(n\) vertices and \(h\ge2\) holes is
+\(\lfloor(n+h)/3\rfloor\). We exhibit a domain with two holes and fifteen
+vertices that requires six guards. An exact integer computation identifies
+the triples of edges that one guard can cover. An edge-weight argument
+then excludes every placement of five guards. Together with Laurentini's
+upper bound, this gives \(\EE(15,2)=6\).
+\end{abstract}
+
+\section{The guarding problem}
+Let \(P\) be a closed simple polygonal region with the interiors of
+\(h\) pairwise disjoint polygonal holes removed. The hole boundaries lie
+strictly inside the outer boundary. A guard at \(p\in P\) sees the point
+\(q\in P\) if the closed segment \(pq\) lies in \(P\). It covers a
+boundary edge \(e\) if it sees every \(q\in e\). Guards may stand on an
+edge or a vertex. The \(n\) vertices and the edges to be guarded include
+all boundary components.
+
+Write \(\EE(n,h)\) for the maximum, over such domains, of the minimum
+number of guards that cover all edges. Laurentini established
+\(\EE(n,h)\le\lfloor(n+2h)/3\rfloor\) and proposed
+\(\EE(n,h)=\lfloor(n+h)/3\rfloor\) for \(h\ge2\)
+\cite[Sec.~3.2, pp.~271--272]{laurentini}.
+Bottino and Laurentini later used a cover by entire edges to initialize
+a sensor-placement algorithm for boundary inspection \cite{bottino}.
+
+\noindent\textbf{Theorem.} \emph{There is a polygonal domain with fifteen
+vertices and two holes whose boundary edges require six point guards.
+Consequently \(\EE(15,2)=6\).}
+
+\begin{center}
+\includegraphics[width=.96\linewidth]{domain.pdf}
+\end{center}
+\noindent\small Figure 1. The domain and a detail of the two holes.
+Shading marks the holes and filled guard markers give a six-guard cover.
+Each panel uses a fixed affine rescaling of the coordinates, which
+preserves segment containment. The coordinates in Table~1 specify the
+narrow gaps exactly.\normalsize
+
+\newpage
+\section{The domain and an upper certificate}
+Each block of Table~1 gives one boundary cycle in order.
+Write \(v_i\) for vertex \(i\), and \(e_i\) for the edge from \(v_i\)
+to the next vertex on its own cycle, including the closing edge. The
+cycles are oriented with \(P\) on the left. The last column gives three
+edges visible from \(v_i\) and will also serve as the lower certificate.
+
+\begin{center}
+\small
+\begin{tabular}{llrrl}
+\toprule
+Cycle & \(i\) & \(x_i\) & \(y_i\) & Edge indices visible from \(v_i\)\\
+\midrule
+Outer & 0 & 0 & 410 & 0, 3, 7\\
+& 1 & 100 & 0 & 0, 1, 10\\
+& 2 & 0 & 2537 & 1, 2, 9\\
+& 3 & -100 & 0 & 2, 3, 8\\
+\midrule
+First hole & 4 & -53 & 420 & 4, 7, 14\\
+& 5 & -34 & 572 & 4, 5, 13\\
+& 6 & 34 & 572 & 5, 6, 12\\
+& 7 & 53 & 420 & 6, 7, 11\\
+\midrule
+Second hole & 8 & -88 & 86 & 3, 8, 14\\
+& 9 & -68 & 802 & 2, 8, 9\\
+& 10 & 68 & 802 & 1, 9, 10\\
+& 11 & 88 & 86 & 0, 10, 11\\
+& 12 & 59 & 439 & 6, 11, 12\\
+& 13 & 0 & 754 & 5, 12, 13\\
+& 14 & -59 & 439 & 4, 13, 14\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent\small Table 1. Integer coordinates and the fifteen possible
+three-edge views, each with a guard that realizes it.\normalsize
+
+The following triples of vertex indices triangulate \(P\).
+\begin{center}\small
+\begin{tabular}{llll}
+\((0,4,8)\)&\((0,7,11)\)&\((0,4,7)\)&\((4,8,14)\)\\
+\((4,14,5)\)&\((5,14,13)\)&\((5,13,6)\)&\((6,13,12)\)\\
+\((6,12,7)\)&\((7,12,11)\)&\((8,0,3)\)&\((8,3,9)\)\\
+\((9,3,2)\)&\((9,2,10)\)&\((10,2,1)\)&\((10,1,11)\)\\
+\((11,1,0)\)&&&\\
+\end{tabular}
+\end{center}
+The triangles have disjoint interiors and tile the domain. The signed
+double areas of the boundary cycles are \(425400,-26448,-82440\).
+The sum of the triangles' unsigned double areas is \(316512\).
+The accompanying verifier also checks edge incidences and disjointness.
+Each edge in the last column of Table~1 shares a listed triangle with
+the guard in its row. In particular, the rows \(0,2,5,6,8,11\) cover all
+fifteen edges.
+
+\newpage
+\section{A certificate for arbitrary guard positions}
+For a point \(p\in P\), define a set \(R(p)\) of candidate edges by the
+following three necessary conditions. Write
+\(\orient(a,b,p)=\det(b-a,p-a)\), and call
+\(\orient(a,b,p)\ge0\) the closed left half-plane of an oriented wall \(ab\).
+\begin{enumerate}
+\item For \(e=ab\), \(p\) must lie in the closed left half-plane of \(ab\).
+Otherwise the segment from \(p\) to the midpoint of \(ab\) enters the
+complement of \(P\) immediately before reaching the midpoint.
+\item For each endpoint \(v\) of \(e\), let \(uv,vw\) be its incident
+oriented boundary edges. If \(\orient(u,v,w)>0\), require \(p\) in
+both closed left half-planes. If \(\orient(u,v,w)<0\), require \(p\)
+in at least one. This tests whether the ray from \(v\) towards \(p\)
+can leave \(v\) within the local angle of \(P\). No consecutive boundary
+triple in this domain is collinear.
+\item For each endpoint \(v\), the segment \(pv\) must have no proper
+crossing with any boundary edge \(cd\) not incident to \(v\).
+A proper crossing would put part of the segment outside \(P\).
+It occurs precisely when both of the following products are negative.
+\[
+ \orient(c,d,p)\orient(c,d,v),\qquad
+ \orient(v,c,p)\orient(v,d,p).
+\]
+\end{enumerate}
+The tests retain equality throughout. They may admit extra edges, so a
+bound on \(R(p)\) also bounds every actual view at \(p\).
+
+\noindent\textbf{Lemma.} \emph{For every \(p\in P\), \(R(p)\) is
+contained in one of the fifteen triples in Table~1.}
+
+\noindent\emph{Proof.}
+Draw all distinct lines through pairs of input vertices. Every sign in
+the three tests is constant on the relative interior of each face of the
+arrangement, including one-dimensional faces. The wall endpoints are
+arrangement vertices and each wall lies on an arrangement line. Thus the
+relative interior of the face containing \(p\) lies entirely in \(P\).
+Since \(P\) is bounded and closed, that face has an arrangement vertex
+\(q\in P\) in its closure. If \(p\) is already a vertex, take \(q=p\).
+For a fixed edge, membership in \(R(p)\) is a closed condition because
+the tests use closed half-planes and exclude only strict crossings.
+Taking a limit within the face gives
+\(R(p)\subseteq R(q)\).
+
+It remains to evaluate the finite certificate. There are 103 distinct
+lines and 1,667 distinct arrangement vertices in \(P\), including its
+boundaries. The inclusion-maximal sets \(R(q)\) are exactly the fifteen
+triples printed in Table~1. Section~4 describes how to reproduce this
+enumeration. \proofend
+
+\newpage
+\section{Excluding five guards}
+Assign weight 2 to edges \(0,3,9\), weight 1 to \(4,6,7,12,13\),
+and weight 0 to the other edges. Their total weight is 11.
+In Table~1 the triple \(\{0,3,7\}\) has weight 5, and each other triple
+has weight 2. By the lemma, one guard can cover at most three edges.
+Five guards covering all fifteen edges would therefore cover five
+disjoint triples. If \(k\) of them have weight 5, their combined weight
+is \(2(5-k)+5k=10+3k\), which cannot equal 11. Six guards suffice by
+Table~1. The general upper bound gives \(\EE(15,2)\le6\), while the
+proposed formula gives \(\lfloor 17/3\rfloor=5\). This proves the theorem.
+\proofend
+
+\paragraph{Reproducing the finite check.}
+The companion code uses arbitrary-precision integers. In homogeneous
+coordinates the triple \((X,Y,W)\), \(W>0\), represents
+\((X/W,Y/W)\). The cross product of two points gives their join line.
+The cross product of two lines gives their intersection. Divide each triple by the
+greatest common divisor of its entries and fix its sign to remove
+duplicates. Line signs at a point are integer dot products. Thus
+coincidences, wall contacts and zero signs are resolved exactly.
+
+\begin{quote}\small\ttfamily
+L = distinct joins of all vertex pairs\\
+Q = input vertices and finite intersections of pairs in L\\
+keep q in Q if inside/on the outer cycle and outside/on both holes\\
+for each retained q, form R(q) using tests 1--3\\
+discard every set strictly contained in another retained set\\
+compare the remaining sets with the fifteen triples in Table 1
+\end{quote}
+The primary enumeration is in \texttt{verify\_six\_lower\_bound.py}.
+A separate implementation intersects each endpoint sight segment with
+the seventeen closed triangles using rational intervals and gives the
+same maximal triples. A third check treats both guard coordinates as
+real unknowns and rules out 440 of the \(\binom{15}{3}=455\) candidate
+triples using the necessary conditions. The other fifteen have the vertex
+witnesses in Table~1. The reproduction archive includes a one-command
+driver and the coordinates.
+
+\paragraph{Use of generative AI.}
+OpenAI Codex was used to search for the example, develop and check the
+geometric and counting arguments, write and run the verification code,
+and prepare the text and figure of this manuscript.
+
+\begin{thebibliography}{2}
+\bibitem{bottino} A.~Bottino and A.~Laurentini.
+A nearly optimal sensor placement algorithm for boundary coverage.
+\emph{Pattern Recognition}, 41(11), 3343--3355, 2008.
+DOI \url{10.1016/j.patcog.2008.05.001}.
+\bibitem{laurentini} A.~Laurentini.
+Guarding the walls of an art gallery.
+\emph{The Visual Computer}, 15(6), 265--278, 1999.
+DOI \url{10.1007/s003710050177}.
+\end{thebibliography}
+\end{document}
